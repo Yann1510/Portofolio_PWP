@@ -72,3 +72,4 @@ Masuk ke Skills untuk tambah skill baru.
 <img width="1919" height="970" alt="image" src="https://github.com/user-attachments/assets/fb73f220-0a64-4721-9809-2cad0c31d039" />
 <img width="1919" height="972" alt="image" src="https://github.com/user-attachments/assets/aa56351b-0d2f-41ec-a11f-71d6f9bf818c" />
 <img width="1919" height="970" alt="image" src="https://github.com/user-attachments/assets/b141a2ba-3e65-4a37-9e09-7a0fd00c9503" />
+<img width="1919" height="972" alt="image" src="https://github.com/user-attachments/assets/366d4714-a79b-415d-8f3e-684684a46cbc" />
