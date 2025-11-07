@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% block title %}Portfolio - {{ user.name if user else 'Home' }}{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+            {{ user.name if user and user.name else 'My Portfolio' }}
+        </a>
+        <div class="ms-auto">
+             <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm">Admin Login</a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+    {# Hero Section - Profil Utama #}
+    <header class="hero-section animate__animated animate__fadeIn">
+        <div class="container">
+            {% if user %}
+            {% set profile_image = url_for('static', filename='uploads/' + user.photo) if user.photo and user.photo != 'default.jpg' else url_for('static', filename='uploads/default.jpg') %}
+            <img src="{{ profile_image }}"
+                 alt="{{ user.name }}'s Photo" class="profile-img-lg img-thumbnail mb-3 animate__animated animate__zoomIn">
+            <h1>{{ user.name }}</h1>
+            <p class="lead">{{ user.bio if user.bio else 'Passionate developer crafting beautiful web experiences.' }}</p>
+            <a href="#" class="btn btn-light mt-3 animate__animated animate__fadeInUp">Learn More</a>
+            {% else %}
+            <img src="{{ url_for('static', filename='uploads/default.jpg') }}"
+                 alt="Default Profile Photo" class="profile-img-lg img-thumbnail mb-3 animate__animated animate__zoomIn">
+            <h1>Welcome to My Portfolio</h1>
+            <p class="lead">Please login as admin to update your profile.</p>
+            <a href="{{ url_for('login') }}" class="btn btn-light mt-3 animate__animated animate__fadeInUp">Admin Login</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container py-4">
+
+        <section id="skills" class="my-5 animate__animated animate__fadeInUp">
+            <h2 class="text-center mb-5">My Skills</h2>
+            <div class="row g-4"> 
+                {% for skill in skills %}
+                <div class="col-md-3 col-sm-6">
+                    <div class="skill-card">
+                        <i class="{{ skill.icon if skill.icon else 'fas fa-cogs' }}"></i>
+                        <h5>{{ skill.name }}</h5>
+                        <p>{{ skill.level }}</p>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>Belum ada skill yang ditambahkan. Silakan login sebagai admin untuk menambahkannya.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <hr class="my-5">
+
+        <section id="projects" class="my-5 animate__animated animate__fadeInUp">
+            <h2 class="text-center mb-5">My Projects</h2>
+            <div class="row g-4">
+                {% for project in projects %}
+                <div class="col-md-4">
+                    <div class="project-card">
+                        {% if project.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + project.image) }}" class="card-img-top" alt="{{ project.title }}">
+                        {% else %}
+                        <img src="{{ url_for('static', filename='uploads/default_project.jpg') }}" class="card-img-top" alt="Default Project Image">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ project.title }}</h5>
+                            <p class="card-text">{{ project.description|truncate(150) }}</p>
+                            {% if project.link %}
+                            <a href="{{ project.link }}" class="btn btn-primary" target="_blank">View Project</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>Belum ada proyek yang ditambahkan. Silakan login sebagai admin untuk menambahkannya.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+    </div> 
+
+    {# Footer #}
+    <footer class="text-center">
+        <p>&copy; {{ moment().format('YYYY') }} {{ user.name if user and user.name else 'My Portfolio' }}. All rights reserved.</p>
+        <p>Built with ❤️ and <a href="https.flask.palletsprojects.com/" target="_blank">Flask</a>.</p>
+    </footer>
+{% endblock %}
